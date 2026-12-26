@@ -188,7 +188,7 @@ function about() {
   const results = [
     ['2nd', 'Algo Trading, Techfest IIT Bombay'],
     ['4th', 'Namma Space, Techfest IIT Bombay'],
-    ['3rd', 'HackHarvard India 2026'],
+    ['3rd', 'HackHarvard Challenge 2026'],
   ]
   return svg(
     W,

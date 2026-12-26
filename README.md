@@ -8,7 +8,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-about-dark.svg"><img src="assets/h-about-light.svg" alt="About" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" alt="Co-founder of Arklin, a two-person studio for websites, apps and AI tools. Before that I built Rally, on my own. 2nd in Algo Trading and 4th in Namma Space at Techfest, IIT Bombay. 3rd at HackHarvard India 2026." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" alt="Co-founder of Arklin, a two-person studio for websites, apps and AI tools. Before that I built Rally, on my own. 2nd in Algo Trading and 4th in Namma Space at Techfest, IIT Bombay. 3rd at HackHarvard Challenge 2026." width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-dark.svg"><img src="assets/h-work-light.svg" alt="Work" width="100%"></picture>
 
