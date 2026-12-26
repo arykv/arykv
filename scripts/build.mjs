@@ -5,11 +5,12 @@
 //   hero      the name, written into a contribution graph
 //   link-*    link chips
 //   h-*       section titles
-//   about     two sentences
+//   about     what I do now, and recent results
 //   stack     the tools (assets/src/icons.json)
 //   rally     project cards (Ral: assets/src/ral-court.webp,
 //   nighter     All Nighter: assets/src/allnighter.jpg,
-//   mandi       Mandi Net-Price Desk: assets/src/mandi.jpg)
+//   mandi       Mandi Net-Price Desk: assets/src/mandi.jpg,
+//   sentinel    Delta Sentinel: assets/src/sentinel.jpg)
 //   numbers   the last twelve months, live
 //   months    the same, month by month, live
 //   footer
@@ -183,21 +184,28 @@ function header(title) {
 // ── about ───────────────────────────────────────────────────────────────────
 
 function about() {
-  const H = 236
+  const H = 290
+  const results = [
+    ['2nd', 'Algo Trading, Techfest IIT Bombay'],
+    ['4th', 'Namma Space, Techfest IIT Bombay'],
+    ['3rd', 'HackHarvard India 2026'],
+  ]
   return svg(
     W,
     H,
-    "I build products end to end: the app, the site, the backend, the store listing, and the film that launches it. Right now that's Rally.",
+    `Co-founder of Arklin, a two-person studio for websites, apps and AI tools. Before that I built Rally, on my own. ${results.map((r) => r.join(' in ')).join('. ')}.`,
     `  <style>
-    ${fonts('G-400', 'G-500')}
+    ${fonts('G-400', 'G-500', 'G-600')}
     .lead { font: 500 30px ${SANS}; letter-spacing: -0.9px; fill: ${C.ink}; }
     .lead tspan.m { font-weight: 400; fill: ${C.mute}; }
-    .body { font: 400 17px ${SANS}; fill: ${C.mute}; }
+    .big { font: 600 30px ${SANS}; letter-spacing: -1px; fill: ${C.ink}; }
+    .k { font: 400 15px ${SANS}; fill: ${C.mute}; }
   </style>
   ${card(0, 0, W, H)}
-  <text x="40" y="78" class="lead">I build products end to end. <tspan class="m">The app, the site, the backend,</tspan></text>
-  <text x="40" y="118" class="lead"><tspan class="m">the store listing, and the film that launches it.</tspan></text>
-  <text x="40" y="180" class="body">Right now that's Rally. You score a match, your opponent confirms it, and one rating per sport moves.</text>`,
+  <text x="40" y="74" class="lead">Co-founder of Arklin. <tspan class="m">Two of us, building websites, apps</tspan></text>
+  <text x="40" y="114" class="lead"><tspan class="m">and AI tools. Before that I built Rally, on my own.</tspan></text>
+  <line x1="40" y1="156.5" x2="${W - 40}" y2="156.5" stroke="${C.edge}"/>
+  ${results.map(([v, k], i) => `<text x="${40 + i * 380}" y="212" class="big">${esc(v)}</text><text x="${40 + i * 380}" y="242" class="k">${esc(k)}</text>`).join('\n  ')}`,
   )
 }
 
@@ -272,19 +280,14 @@ async function nighterCard() {
 }
 
 // A wide card for team work, so the row above stays two cards.
-async function mandiCard() {
-  const img = (await readFile('assets/src/mandi.jpg')).toString('base64')
+async function wideCard({ file, kind, title, lines, team, label }) {
+  const img = (await readFile(`assets/src/${file}`)).toString('base64')
   const H = 380
   const AW = 640
-  const lines = [
-    'Three AI agents rank nearby mandis by what a trader',
-    'actually clears after freight, spoilage and fees,',
-    'using live government prices and real road routes.',
-  ]
   return svg(
     W,
     H,
-    'Mandi Net-Price Desk. A Fetch-A-Thon 3.0 entry: three AI agents rank nearby mandis by what a trader actually clears.',
+    label,
     `  <style>
     ${fonts('G-400', 'G-600', 'GM-400')}
     .t { font: 600 26px ${SANS}; letter-spacing: -0.7px; fill: ${C.ink}; }
@@ -297,12 +300,40 @@ async function mandiCard() {
   <filter id="mono"><feColorMatrix type="saturate" values="0"/></filter>
   <g clip-path="url(#m)" filter="url(#mono)"><image x="10" y="10" width="${AW}" height="${H - 20}" preserveAspectRatio="xMinYMid slice" href="data:image/jpeg;base64,${img}" xlink:href="data:image/jpeg;base64,${img}"/></g>
   <rect x="10.5" y="10.5" width="${AW - 1}" height="${H - 21}" rx="8.5" fill="none" stroke="${C.edge}"/>
-  <text x="${AW + 46}" y="86" class="kind">Fetch-A-Thon 3.0, team of four ↗</text>
-  <text x="${AW + 46}" y="130" class="t">Mandi Net-Price Desk</text>
+  <text x="${AW + 46}" y="86" class="kind">${esc(kind)} ↗</text>
+  <text x="${AW + 46}" y="130" class="t">${esc(title)}</text>
   ${lines.map((l, i) => `<text x="${AW + 46}" y="${180 + i * 26}" class="l">${esc(l)}</text>`).join('\n  ')}
-  <text x="${AW + 46}" y="${H - 48}" class="team">With Laksh Pradhwani, Mark Patel and Saiansh Kathuria.</text>`,
+  <text x="${AW + 46}" y="${H - 48}" class="team">${esc(team)}</text>`,
   )
 }
+
+const sentinelCard = () =>
+  wideCard({
+    file: 'sentinel.jpg',
+    kind: '2nd place, Techfest 2026, IIT Bombay',
+    title: 'Delta Sentinel',
+    lines: [
+      'One risk check across every trading bot you run.',
+      'Before an order goes out, it asks whether the whole',
+      'account survives, then approves, shrinks or blocks it.',
+    ],
+    team: 'Team Claudus, Algo Trading Innovation Challenge.',
+    label: 'Delta Sentinel. 2nd place, Algo Trading Innovation Challenge, Techfest 2026, IIT Bombay: one risk check across every trading bot in an account.',
+  })
+
+const mandiCard = () =>
+  wideCard({
+    file: 'mandi.jpg',
+    kind: 'Fetch-A-Thon 3.0, team of four',
+    title: 'Mandi Net-Price Desk',
+    lines: [
+      'Three AI agents rank nearby mandis by what a trader',
+      'actually clears after freight, spoilage and fees,',
+      'using live government prices and real road routes.',
+    ],
+    team: 'With Laksh Pradhwani, Mark Patel and Saiansh Kathuria.',
+    label: 'Mandi Net-Price Desk. A Fetch-A-Thon 3.0 entry: three AI agents rank nearby mandis by what a trader actually clears.',
+  })
 
 // ── numbers ─────────────────────────────────────────────────────────────────
 
@@ -427,6 +458,7 @@ for (const [theme, palette] of Object.entries(THEMES)) {
   C = palette
   const out = {
     hero: hero(),
+    'link-arklin': chip('arklin.agency'),
     'link-rally': chip('playrally.app'),
     'link-nighter': chip('allnighter.in'),
     'h-about': header('About'),
@@ -438,6 +470,7 @@ for (const [theme, palette] of Object.entries(THEMES)) {
     stack: await stack(),
     rally: await rallyCard(),
     nighter: await nighterCard(),
+    sentinel: await sentinelCard(),
     mandi: await mandiCard(),
     numbers: numbers(),
     months: months(),
