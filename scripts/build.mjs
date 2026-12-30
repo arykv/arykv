@@ -9,6 +9,7 @@
 //   stack     the tools (assets/src/icons.json)
 //   rally     project cards (Ral: assets/src/ral-court.webp,
 //   nighter     All Nighter: assets/src/allnighter.jpg,
+//   crave       Crave: assets/src/crave.jpg,
 //   mandi       Mandi Net-Price Desk: assets/src/mandi.jpg,
 //   sentinel    Delta Sentinel: assets/src/sentinel.jpg)
 //   numbers   the last twelve months, live
@@ -193,7 +194,7 @@ function about() {
   return svg(
     W,
     H,
-    `Co-founder of Arklin, a two-person studio for websites, apps and AI tools. Before that I built Rally, on my own. ${results.map((r) => r.join(' in ')).join('. ')}.`,
+    `Co-founder of Arklin, a two-person studio for websites, apps and AI tools. I also built Crave and Rally, both live on the App Store. ${results.map((r) => r.join(' in ')).join('. ')}.`,
     `  <style>
     ${fonts('G-400', 'G-500', 'G-600')}
     .lead { font: 500 30px ${SANS}; letter-spacing: -0.9px; fill: ${C.ink}; }
@@ -203,7 +204,7 @@ function about() {
   </style>
   ${card(0, 0, W, H)}
   <text x="40" y="74" class="lead">Co-founder of Arklin. <tspan class="m">Two of us, building websites, apps</tspan></text>
-  <text x="40" y="114" class="lead"><tspan class="m">and AI tools. Before that I built Rally, on my own.</tspan></text>
+  <text x="40" y="114" class="lead"><tspan class="m">and AI tools. I also built Crave and Rally, both live on the App Store.</tspan></text>
   <line x1="40" y1="156.5" x2="${W - 40}" y2="156.5" stroke="${C.edge}"/>
   ${results.map(([v, k], i) => `<text x="${40 + i * 380}" y="212" class="big">${esc(v)}</text><text x="${40 + i * 380}" y="242" class="k">${esc(k)}</text>`).join('\n  ')}`,
   )
@@ -319,6 +320,20 @@ const sentinelCard = () =>
     ],
     team: 'Team Claudus, Algo Trading Innovation Challenge.',
     label: 'Delta Sentinel. 2nd place, Algo Trading Innovation Challenge, Techfest 2026, IIT Bombay: one risk check across every trading bot in an account.',
+  })
+
+const craveCard = () =>
+  wideCard({
+    file: 'crave.jpg',
+    kind: 'iPhone, live on the App Store',
+    title: 'Crave',
+    lines: [
+      'Say what you want to eat and it finds restaurant',
+      'orders that fit the calories you have left, at more',
+      'than 1,000 US restaurant chains.',
+    ],
+    team: 'usecrave.app',
+    label: 'Crave. An iPhone app that finds restaurant orders to fit the calories you have left, at more than 1,000 US restaurant chains.',
   })
 
 const mandiCard = () =>
@@ -459,6 +474,7 @@ for (const [theme, palette] of Object.entries(THEMES)) {
   const out = {
     hero: hero(),
     'link-arklin': chip('arklin.agency'),
+    'link-crave': chip('usecrave.app'),
     'link-rally': chip('playrally.app'),
     'link-nighter': chip('allnighter.in'),
     'h-about': header('About'),
@@ -468,6 +484,7 @@ for (const [theme, palette] of Object.entries(THEMES)) {
     'h-snake': header('Snake'),
     about: about(),
     stack: await stack(),
+    crave: await craveCard(),
     rally: await rallyCard(),
     nighter: await nighterCard(),
     sentinel: await sentinelCard(),
